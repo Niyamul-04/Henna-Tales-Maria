@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Shop admin · Henna Tales</title>
+    <link rel="stylesheet" href="/admin.css">
+    <script src="/admin.js" defer></script>
+  </head>
+  <body>
+    <main class="admin-page">
+      <section id="login-view" class="login-card" aria-labelledby="login-title">
+        <a class="back-link" href="/">← Back to shop</a>
+        <p class="eyebrow">HENNA TALES · PRIVATE ADMIN</p>
+        <h1 id="login-title">Owner sign in</h1>
+        <p class="intro">Sign in to manage orders, products and delivery settings.</p>
+        <form id="login-form" class="form-grid">
+          <label>Email
+            <input name="email" type="email" autocomplete="username" required>
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <p class="message" role="alert" aria-live="polite"></p>
+          <button class="primary-button" type="submit">Sign in securely</button>
+        </form>
+        <p class="small-note">Admin passwords are verified on the server and are never included in the storefront code.</p>
+      </section>
+
+      <section id="dashboard-view" hidden>
+        <header class="admin-header">
+          <div>
+            <p class="eyebrow">HENNA TALES · SHOP ADMIN</p>
+            <h1>Shop dashboard</h1>
+            <p class="signed-in">Signed in as <span id="admin-email"></span></p>
+          </div>
+          <div class="header-actions">
+            <a class="secondary-button" href="/">View shop</a>
+            <button id="logout-button" class="secondary-button" type="button">Sign out</button>
+          </div>
+        </header>
+
+        <nav class="tabs" aria-label="Admin sections">
+          <button class="tab active" type="button" data-tab="orders" aria-selected="true">Orders</button>
+          <button class="tab" type="button" data-tab="products" aria-selected="false">Products</button>
+          <button class="tab" type="button" data-tab="settings" aria-selected="false">Shop settings</button>
+        </nav>
+
+        <p id="dashboard-message" class="dashboard-message" role="status" aria-live="polite" hidden></p>
+
+        <section id="orders-panel" class="panel" aria-labelledby="orders-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="orders-title">Recent orders</h2>
+              <p>Customer information is visible only to the signed-in owner.</p>
+            </div>
+            <button class="secondary-button" type="button" data-refresh="orders">Refresh</button>
+          </div>
+          <div id="orders-list" class="orders-list" aria-live="polite"></div>
+        </section>
+
+        <section id="products-panel" class="panel" aria-labelledby="products-title" hidden>
+          <div class="panel-heading">
+            <div>
+              <h2 id="products-title">Products</h2>
+              <p>Update prices and availability shown in the shop.</p>
+            </div>
+          </div>
+          <form id="product-form" class="editor form-grid">
+            <input type="hidden" name="id">
+            <h3 id="product-form-title">Add a product</h3>
+            <label>Product name
+              <input name="name" required minlength="2" maxlength="100">
+            </label>
+            <div class="two-columns">
+              <label>Price (BDT)
+                <input name="price" type="number" min="1" max="10000000" step="1" required>
+              </label>
+              <label>Original price (optional)
+                <input name="oldPrice" type="number" min="1" max="10000000" step="1">
+              </label>
+            </div>
+            <label>Category
+              <select name="category" required>
+                <option>Bridal Henna</option>
+                <option>Party / Simple</option>
+                <option>Henna Cones</option>
+                <option>Henna Aftercare</option>
+              </select>
+            </label>
+            <label>Description
+              <textarea name="caption" required minlength="3" maxlength="500" rows="3"></textarea>
+            </label>
+            <label>Availability note
+              <input name="stockNote" maxlength="100">
+            </label>
+            <label class="check-label"><input name="available" type="checkbox" checked> Available to order</label>
+            <label>Product illustration style
+              <select name="motif">
+                <option value="0">Classic floral</option>
+                <option value="1">Bridal detail</option>
+                <option value="2">Leaf pattern</option>
+                <option value="3">Cone</option>
+                <option value="4">Botanical</option>
+                <option value="5">Finger design</option>
+                <option value="6">Celebration</option>
+                <option value="7">Aftercare</option>
+              </select>
+            </label>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Save product</button>
+              <button id="cancel-product-edit" class="secondary-button" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+          <div id="products-list" class="products-list"></div>
+        </section>
+
+        <section id="settings-panel" class="panel" aria-labelledby="settings-title" hidden>
+          <div class="panel-heading">
+            <div>
+              <h2 id="settings-title">Shop & delivery settings</h2>
+              <p>Configure the customer WhatsApp link and the delivery fees you selected.</p>
+            </div>
+          </div>
+          <form id="settings-form" class="settings-form form-grid">
+            <label>Shop name
+              <input name="shopName" required minlength="2" maxlength="80">
+            </label>
+            <label>WhatsApp number (international digits)
+              <input name="whatsapp" type="tel" inputmode="numeric" placeholder="8801XXXXXXXXX" pattern="8801[3-9][0-9]{8}" title="Enter 880 followed by a valid Bangladesh mobile number">
+            </label>
+            <p class="small-note">This number is public. Customers use it to open a WhatsApp message confirming their order. Leave blank until the shop number is ready.</p>
+            <label>Facebook Messenger page URL
+              <input name="messenger" type="url">
+            </label>
+            <label>Store notice
+              <textarea name="notice" maxlength="240" rows="2"></textarea>
+            </label>
+            <div class="two-columns">
+              <label>Delivery inside Dhaka (BDT)
+                <input name="shippingDhaka" type="number" min="0" max="100000" step="1" required>
+              </label>
+              <label>Delivery outside Dhaka (BDT)
+                <input name="shippingOutside" type="number" min="0" max="100000" step="1" required>
+              </label>
+            </div>
+            <button class="primary-button" type="submit">Save shop settings</button>
+          </form>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
