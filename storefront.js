@@ -4,6 +4,20 @@
   let shopData = null;
   let idempotencyKey = crypto.randomUUID();
 
+  const whatsappButton = document.createElement("a");
+  whatsappButton.className = "henna-whatsapp-button";
+  whatsappButton.href = "https://wa.me/8801867067453";
+  whatsappButton.target = "_blank";
+  whatsappButton.rel = "noopener noreferrer";
+  whatsappButton.setAttribute("aria-label", "Chat with Henna Tales on WhatsApp at 01867067453");
+  whatsappButton.innerHTML = `
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.3L3 20l1.2-4.9a8.4 8.4 0 1 1 16.3-3.5Z" />
+      <path d="M8.7 8.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4 0 .5l-.5.7c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2 .8.7 1.5.9 1.8 1 .3.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4s-.1 1-.7 1.5c-.5.5-1.2.7-1.8.6-.5-.1-2.1-.5-3.8-2-1.4-1.3-2.3-2.9-2.6-3.4-.2-.6-.1-1.1.1-1.5Z" />
+    </svg>
+    <span>01867067453</span>`;
+  document.body.append(whatsappButton);
+
   window.fetch = function (input, init) {
     const rawUrl = typeof input === "string" ? input : input.url;
     const url = new URL(rawUrl, window.location.href);
@@ -97,6 +111,13 @@
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "Could not load products.");
     shopData = result;
+    const whatsappNumber = String(result.settings?.whatsapp ?? "").replace(/\D/g, "");
+    if (/^8801[3-9]\d{8}$/.test(whatsappNumber)) {
+      const localNumber = `0${whatsappNumber.slice(3)}`;
+      whatsappButton.href = `https://wa.me/${whatsappNumber}`;
+      whatsappButton.setAttribute("aria-label", `Chat with Henna Tales on WhatsApp at ${localNumber}`);
+      whatsappButton.querySelector("span").textContent = localNumber;
+    }
     return result;
   }
 
